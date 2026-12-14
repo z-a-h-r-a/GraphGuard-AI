@@ -1,0 +1,17 @@
+# Build context excludes: raw data (~700 MB), VCS, caches, model binaries.
+.git
+.github
+.gitignore
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.venv
+venv
+data/raw
+data/processed/*.npy
+data/processed/*.parquet
+outputs/models
+notebooks
+images
+docs

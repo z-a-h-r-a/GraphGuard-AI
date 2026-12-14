@@ -1,0 +1,30 @@
+# ============================================================================
+# GraphGuard AI - reproducible CPU demo
+#
+#   docker compose up -d --build      # build + start on http://localhost:8501
+#   docker compose down               # stop
+#
+# The raw dataset (~700 MB) is never baked into the image. `data/processed`
+# and `outputs` are bind-mounted from the host so that artefacts produced by
+# `make preprocess` / `make train-*` are visible to the app, and vice versa.
+#
+# Prerequisite for the full demo: run `make preprocess` (or
+# `.\scripts\pipeline.ps1 preprocess`) on the host first so that
+# data/processed/ contains the arrays the app reads.
+# ============================================================================
+services:
+  graphguard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: graphguard-ai:latest
+    container_name: graphguard-ai
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data/processed:/app/data/processed:ro
+      - ./outputs:/app/outputs
+    environment:
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+      - STREAMLIT_SERVER_HEADLESS=true
+    restart: unless-stopped

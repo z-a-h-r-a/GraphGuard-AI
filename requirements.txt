@@ -1,0 +1,33 @@
+# GraphGuard AI - Python dependencies (CPU-only execution)
+#
+# PyTorch Geometric needs a matching torch build. The extra index below serves
+# CPU wheels so `pip install -r requirements.txt` never downloads CUDA blobs
+# (~2.5 GB) on a normal development machine.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# --- data stack -------------------------------------------------------------
+numpy>=1.26,<3
+pandas>=2.1,<3
+pyarrow>=15            # fast parquet I/O for the processed feature table
+
+# --- graph machine learning -------------------------------------------------
+networkx>=3.2          # exploratory analysis + Streamlit graph explorer
+torch>=2.2             # CPU wheel via the pytorch extra index
+torch-geometric>=2.5   # GCNConv / SAGEConv layers
+
+# --- classical ML -----------------------------------------------------------
+# Pinned to the versions that produced the committed model artefacts:
+# joblib/XGBoost pickles are not guaranteed to load across minor versions.
+scikit-learn==1.8.0   # logistic regression, metrics, pipeline
+xgboost==3.2.0        # main tabular baseline
+joblib>=1.3           # model serialisation
+
+# --- visualisation & application --------------------------------------------
+matplotlib>=3.8        # static figures in outputs/figures/
+plotly>=5.20           # interactive charts in Streamlit
+streamlit>=1.50       # demo application (uses the `width=` widget API)
+shap>=0.45             # TreeExplainer explanations for XGBoost
+
+# --- development & testing --------------------------------------------------
+pytest>=8
+ruff>=0.6
