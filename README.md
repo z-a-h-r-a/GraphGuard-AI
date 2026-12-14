@@ -1,7 +1,5 @@
 # GraphGuard AI — Fraud Detection with Graph Neural Networks vs Traditional ML
 
-**Day 03 · 30 Days – 30 Projects**
-
 An intelligent fraud-detection system built on the **Elliptic Bitcoin Transaction
 Dataset**, comparing Graph Neural Networks (GCN, GraphSAGE) against classical
 tabular baselines (Logistic Regression, XGBoost) under a strict **time-aware**
